@@ -39,6 +39,40 @@ const ALL_GPU_TIERS = [
   "T4"
 ];
 
+// 需要触发任务列表与全局顶栏摘要刷新的终态事件类型集合（严格对齐 backend/app/services/racer.py）
+const TERMINAL_REFRESH_EVENTS = new Set([
+  "winner_locked",
+  "task_succeeded",
+  "task_failed",
+  "task_cancelled",
+  "won",
+  "task_finished",
+  "failed",
+  "cancelled"
+]);
+
+// 基于四元组键对事件流日志去重，防止 SSE 推送与同步返回日志重复打印
+function mergeUniqueStreamLogs(
+  prev: RacerLogItem[],
+  incoming: RacerLogItem[]
+): RacerLogItem[] {
+  const seen = new Set(
+    prev.map(
+      (item) =>
+        `${item.task_id ?? ""}|${item.type ?? ""}|${item.timestamp ?? ""}|${item.message}`
+    )
+  );
+  const next = [...prev];
+  for (const item of incoming) {
+    const key = `${item.task_id ?? ""}|${item.type ?? ""}|${item.timestamp ?? ""}|${item.message}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      next.push(item);
+    }
+  }
+  return next.slice(-150);
+}
+
 const TASK_STATUS_MAP: Record<
   RacerTaskOut["status"],
   { label: string; tone: "info" | "success" | "danger" | "warning" | "neutral" }
@@ -126,13 +160,8 @@ export function RacerGuardPage() {
       try {
         const parsed = JSON.parse(rawData) as RacerLogItem;
         if (parsed && typeof parsed.message === "string") {
-          setStreamLogs((prev) => [...prev.slice(-149), parsed]);
-          if (
-            parsed.type === "won" ||
-            parsed.type === "task_finished" ||
-            parsed.type === "failed" ||
-            parsed.type === "cancelled"
-          ) {
+          setStreamLogs((prev) => mergeUniqueStreamLogs(prev, [parsed]));
+          if (parsed.type && TERMINAL_REFRESH_EVENTS.has(parsed.type)) {
             void loadAll();
             void refreshGlobal();
           }
@@ -226,8 +255,8 @@ export function RacerGuardPage() {
           ? `抢卡任务「${created.name}」已成功锁卡：${created.winner_gpu_type}`
           : `并发竞速任务「${created.name}」已下发，请在实时终端查看探测进展`
       );
-      if (created.logs && created.logs.length > 0) {
-        setStreamLogs((prev) => [...prev, ...created.logs].slice(-150));
+      if (executeSync && created.logs && created.logs.length > 0) {
+        setStreamLogs((prev) => mergeUniqueStreamLogs(prev, created.logs));
       }
       setExpandedTaskId(created.id);
       await Promise.all([loadAll(), refreshGlobal()]);
@@ -619,13 +648,21 @@ export function RacerGuardPage() {
               ) : (
                 streamLogs.map((log, i) => {
                   const color =
-                    log.type === "won" || log.level === "success"
+                    log.type === "winner_locked" ||
+                    log.type === "task_succeeded" ||
+                    log.type === "won" ||
+                    log.level === "success"
                       ? "text-emerald-400"
                       : log.type === "downgrade_rejected" ||
+                        log.type === "account_cooldown_skip" ||
                         log.type === "cooldown_skip" ||
+                        log.type === "account_skipped" ||
+                        log.type === "task_cancelled" ||
                         log.level === "warn"
                       ? "text-amber-300"
-                      : log.type === "error" || log.level === "error"
+                      : log.type === "task_failed" ||
+                        log.type === "error" ||
+                        log.level === "error"
                       ? "text-rose-400"
                       : "text-sky-300";
                   return (

@@ -224,6 +224,7 @@
 - **`GET /api/racer/stream`**（SSE 实时事件流，支持 `?token=`）
   - 响应头：`Content-Type: text/event-stream; charset=utf-8`
   - 事件体：`event: racer_log\ndata: {"type": "...", "task_id": "...", "account_id": "...", "node_id": "...", "message": "...", "timestamp": "..."}\n\n`
+  - 常见 `type` 值：`task_started`、`probe`、`downgrade_rejected`、`account_cooldown_skip`、`account_skipped`、`rate_limited`、`winner_locked`、`duplicate_released`、`task_succeeded`、`task_failed`、`task_cancelled`、`guard_action`、`heartbeat`
 - **`GET /api/guard/policy`**
   - 响应 `200`：`GuardPolicyOut`
 - **`PUT /api/guard/policy`**
