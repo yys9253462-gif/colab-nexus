@@ -26,12 +26,15 @@
 
 ### 方式一：本地极速启动（推荐开发与体验）
 
-**环境要求**：`Python >= 3.11`（推荐搭配 `uv` 极速包管理器）、`Node.js >= 20`（用于构建前端界面）。
+**环境要求**：`Python >= 3.11`（推荐搭配 `uv` 极速包管理器）、`Node.js >= 20`（用于构建前端界面）。  
+**开源仓库**：`https://github.com/yys9253462-gif/colab-nexus`（也可在发行版 `Releases` 页面直接下载已校验的 `tar.gz` 压缩包）。
 
 #### 1. Windows（PowerShell 5.1+）
 
 ```powershell
-# 1. 进入仓库目录并按需复制环境变量示例文件
+# 1. 克隆公开仓库并进入目录，按需复制环境变量示例文件
+git clone https://github.com/yys9253462-gif/colab-nexus.git
+Set-Location colab-nexus
 Copy-Item .env.example .env
 
 # 2. 一键安装依赖、构建前端并启动服务（默认监听 http://127.0.0.1:8765）
@@ -41,11 +44,12 @@ Copy-Item .env.example .env
 #### 2. Linux / macOS（Bash）
 
 ```bash
-# 1. 复制环境变量示例文件
+# 1. 克隆公开仓库并复制环境变量示例文件
+git clone https://github.com/yys9253462-gif/colab-nexus.git
+cd colab-nexus
 cp .env.example .env
 
-# 2. 赋予执行权限并一键启动（默认监听 http://127.0.0.1:8765）
-chmod +x scripts/start.sh
+# 2. 一键启动（发行包与仓库内 scripts/start.sh 均已内置可执行权限，默认监听 http://127.0.0.1:8765）
 ./scripts/start.sh --build-frontend
 ```
 
