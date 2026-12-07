@@ -1,0 +1,47 @@
+# 星穹算力台（colab-nexus）生产容器编排配置
+# 安全约定：仅绑定宿主回环地址 127.0.0.1:8765，请配合 deploy/ 下的反向代理对外提供加密访问
+
+services:
+  colab-nexus:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: colab-nexus:0.1.0
+    container_name: colab-nexus
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8765:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      COLAB_NEXUS_HOST: "0.0.0.0"
+      COLAB_NEXUS_PORT: "8765"
+      COLAB_NEXUS_DATA_DIR: "/app/data"
+      COLAB_NEXUS_MODE: "${COLAB_NEXUS_MODE:-simulation}"
+      COLAB_NEXUS_SEED_DEMO: "${COLAB_NEXUS_SEED_DEMO:-true}"
+    volumes:
+      - colab_nexus_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 1024m
+    cpus: 2.0
+    pids_limit: 256
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request, sys; r = urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=4); sys.exit(0 if r.status == 200 else 1)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  colab_nexus_data:
+    driver: local

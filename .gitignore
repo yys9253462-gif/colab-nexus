@@ -1,0 +1,53 @@
+# 星穹算力台（colab-nexus）版本控制忽略清单
+
+# Python 字节码、虚拟环境与测试缓存
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# 本地环境配置与密钥文件（严禁提交任何真实凭据）
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# 运行时数据目录、数据库与保险库加密文件
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+vault.enc
+master.key
+logs/
+*.log
+
+# 前端依赖与本地构建缓存（注意：若需本地静态验证，frontend/dist 默认不入库）
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+pnpm-debug.log*
+
+# 编辑器与操作系统临时文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

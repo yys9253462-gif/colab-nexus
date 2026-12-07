@@ -1,0 +1,38 @@
+# 星穹算力台（colab-nexus）Python 项目构建与依赖清单
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colab-nexus"
+version = "0.1.0"
+description = "星穹算力台：谷歌协作笔记本多账号混合算力与全能网页工作台"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "websockets>=13.0,<17.0",
+    "cryptography>=43.0.0,<47.0.0",
+    "python-multipart>=0.0.12,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<10.0.0",
+    "pytest-asyncio>=0.24.0,<2.0.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["app*"]

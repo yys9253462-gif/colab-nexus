@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   星穹算力台语义化双主题变量体系（深空墨曜 / 瓷白精密）
+   ========================================================= */
+:root {
+  --nx-bg: #f4f6fa;
+  --nx-surface: #ffffff;
+  --nx-card: #ffffff;
+  --nx-elevated: #f8fafc;
+  --nx-border: rgba(15, 23, 42, 0.09);
+  --nx-border-strong: rgba(15, 23, 42, 0.16);
+  --nx-text: #0f172a;
+  --nx-text-secondary: #334155;
+  --nx-text-muted: #64748b;
+  --nx-accent: #0284c7;
+  --nx-accent-soft: rgba(2, 132, 199, 0.12);
+  --nx-grid-line: rgba(15, 23, 42, 0.035);
+}
+
+html.dark {
+  --nx-bg: #080b12;
+  --nx-surface: #0e131f;
+  --nx-card: #131a29;
+  --nx-elevated: #192235;
+  --nx-border: rgba(148, 163, 184, 0.13);
+  --nx-border-strong: rgba(148, 163, 184, 0.24);
+  --nx-text: #f1f5f9;
+  --nx-text-secondary: #cbd5e1;
+  --nx-text-muted: #8b9bb4;
+  --nx-accent: #38bdf8;
+  --nx-accent-soft: rgba(56, 189, 248, 0.14);
+  --nx-grid-line: rgba(148, 163, 184, 0.04);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--nx-bg);
+    color: var(--nx-text);
+  }
+
+  * {
+    border-color: var(--nx-border);
+  }
+
+  /* 统一高质感细滚动条 */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--nx-border-strong);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--nx-text-muted);
+  }
+}
+
+@layer components {
+  /* 星穹微网格工作台背景 */
+  .nexus-grid-bg {
+    background-image:
+      linear-gradient(to right, var(--nx-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--nx-grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* 精密卡片容器 */
+  .nexus-card {
+    @apply rounded-xl border border-nexus-border bg-nexus-card shadow-card transition-colors duration-200;
+  }
+
+  .nexus-card-hover {
+    @apply nexus-card hover:border-nexus-border-strong;
+  }
+
+  /* 等宽数字防抖动 */
+  .num-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 统一表单输入控件 */
+  .nexus-input {
+    @apply w-full rounded-lg border border-nexus-border bg-nexus-elevated px-3 py-2 text-sm text-nexus-text placeholder:text-nexus-muted focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition;
+  }
+
+  .nexus-select {
+    @apply w-full rounded-lg border border-nexus-border bg-nexus-elevated px-3 py-2 text-sm text-nexus-text focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition;
+  }
+
+  /* 按钮家族 */
+  .nexus-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-500 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:from-sky-400 hover:to-indigo-400 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 transition;
+  }
+
+  .nexus-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-nexus-border bg-nexus-elevated px-3.5 py-2 text-sm font-medium text-nexus-text hover:border-nexus-border-strong hover:bg-nexus-surface active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 transition;
+  }
+
+  .nexus-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-sm font-medium text-rose-500 dark:text-rose-400 hover:bg-rose-500/20 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 transition;
+  }
+
+  /* 隐私录屏/截图防泄漏模糊效果 */
+  .privacy-masked {
+    filter: blur(5.5px);
+    user-select: none;
+    transition: filter 0.18s ease;
+  }
+
+  /* 弹窗容器防滚动穿透 */
+  .modal-body-scroll {
+    overscroll-behavior: contain;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

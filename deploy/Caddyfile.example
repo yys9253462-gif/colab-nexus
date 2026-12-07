@@ -1,0 +1,35 @@
+# 星穹算力台（colab-nexus）Caddy 反向代理生产配置示例
+# 使用说明：将下方示例域名 nexus.example.invalid 替换为你的真实解析域名，并确保 80/443 端口已放通
+
+nexus.example.invalid {
+    # 基础响应压缩（跳过事件流以防流式输出被延迟聚合）
+    encode zstd gzip
+
+    # 安全响应头加固
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # 实时抢卡日志（SSE）与多协议流式大模型接口：强制禁用缓冲即时推送
+    @streaming {
+        path /api/racer/stream /v1/chat/completions /v1/messages /mcp
+    }
+    reverse_proxy @streaming 127.0.0.1:8765 {
+        flush_interval -1
+        transport http {
+            read_timeout 3600s
+            write_timeout 3600s
+        }
+    }
+
+    # 常规网页界面、接口与 WebSocket 交互终端（Caddy 原生支持协议升级）
+    reverse_proxy 127.0.0.1:8765 {
+        transport http {
+            read_timeout 600s
+            write_timeout 600s
+        }
+    }
+}

@@ -1,0 +1,60 @@
+# 星穹算力台（colab-nexus）跨平台换行符规范
+# 规则：每行仅写一个路径通配模式，强制关键文本与源码文件采用 LF（换行符，无回车 CR）
+
+* text=auto
+
+# 后端与脚本文本文件
+*.py text eol=lf
+*.pyi text eol=lf
+*.sh text eol=lf
+*.bash text eol=lf
+*.ps1 text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+*.env text eol=lf
+*.example text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.sql text eol=lf
+
+# 前端与界面源码文件
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+
+# 配置、文档与容器构建文件
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+Dockerfile text eol=lf
+Dockerfile* text eol=lf
+Caddyfile* text eol=lf
+*.conf text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# 二进制资产原样保留，禁止行尾转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.gz binary
+*.tar binary
+*.zip binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
